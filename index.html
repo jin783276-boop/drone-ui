@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>無人機操控與展示介面</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="view-home" class="view-container active">
+        <div class="top-header">
+            <div class="header-left">
+                <div>
+                    <h2>首頁</h2>
+                    <p>連接並使用設備資訊</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="connection-status" onclick="openAppModal('status_connect')"><i class="fas fa-link"></i> 已連接</span>
+                <span class="clickable-text" onclick="openAppModal('status_battery')"><i class="fas fa-battery-full"></i> 電量 <span class="sim-battery">85</span>%</span>
+            </div>
+        </div>
+
+        <div class="home-layout">
+            <div class="home-left">
+                <div class="card">
+                    <div class="card-title-bar">
+                        <h3>設備狀態</h3>
+                        <span class="badge badge-success">正常</span>
+                    </div>
+                    <div class="drone-showcase">
+                        <img src="jpg/001.jpg" alt="醫療無人機">
+                    </div>
+                    <div class="status-blocks">
+                        <div class="status-block clickable" onclick="openAppModal('settings_link')">
+                            <i class="fas fa-link"></i>
+                            <div>
+                                <div class="block-label">已連接</div>
+                                <div class="block-value">80%</div>
+                            </div>
+                        </div>
+                        <div class="status-block clickable" onclick="openAppModal('settings_power')">
+                            <i class="fas fa-battery-full" style="color: var(--success-green);"></i>
+                            <div>
+                                <div class="block-label">電量</div>
+                                <div class="block-value"><span class="sim-battery">85</span>%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-start" onclick="switchView('control')">開始任務</button>
+                </div>
+            </div>
+
+            <div class="home-right card">
+                <h3>設備資訊</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-microchip"></i>
+                        <div class="info-text"><p>設備型號</p><h4>X-12 PRO</h4></div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-memory"></i>
+                        <div class="info-text"><p>固件版本</p><h4>v2.4.1</h4></div>
+                    </div>
+                    <div class="info-item no-border">
+                        <i class="far fa-clock"></i>
+                        <div class="info-text"><p>目前飛行時間</p><h4 class="sim-time">00:19:04</h4></div>
+                    </div>
+                    <div class="info-item no-border">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <div class="info-text"><p>總飛行距離</p><h4>28.6 km</h4></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-monitor" class="view-container">
+        <div class="top-header">
+            <div class="header-left">
+                <div>
+                    <h2>即時監控</h2>
+                    <p>飛行資料即時顯示</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <span class="gps-status clickable-text" onclick="openAppModal('status_gps')"><i class="fas fa-signal"></i> GPS<br>18</span>
+                <span><i class="fas fa-battery-full"></i> <span class="sim-battery">85</span>%</span>
+                <span class="signal-good"><i class="fas fa-wifi"></i> 連線良好</span>
+            </div>
+        </div>
+
+        <div class="monitor-layout">
+            <div class="monitor-left">
+                <div class="card">
+                    <h3 class="panel-sub-title">飛行狀態</h3>
+                    <div class="data-list">
+                        <div class="data-row"><span style="color: var(--primary-blue)"><i class="fas fa-map-marker-alt"></i> 距離</span> <span><span id="sim-dist">2.3</span> km</span></div>
+                        <div class="data-row"><span style="color: var(--success-green)"><i class="fas fa-mountain"></i> 高度</span> <span><span id="sim-alt">60</span> m</span></div>
+                        <div class="data-row"><span style="color: #fbc02d"><i class="fas fa-tachometer-alt"></i> 速度</span> <span><span id="sim-speed">15</span> km/h</span></div>
+                        <div class="data-row"><span style="color: var(--success-green)"><i class="fas fa-battery-full"></i> 電量</span> <span><span class="sim-battery">85</span>%</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="panel-sub-title">飛行資訊</h3>
+                    <div class="data-list">
+                        <div class="data-row"><span><i class="far fa-clock"></i> 飛行時間</span> <span class="sim-time">00:19:04</span></div>
+                        <div class="data-row"><span><i class="fas fa-paper-plane"></i> 飛行模式</span> <span>普通模式</span></div>
+                        <div class="data-row"><span><i class="fas fa-satellite"></i> 衛星數量</span> <span>18 顆</span></div>
+                        <div class="data-row"><span><i class="fas fa-signal"></i> 訊號強度</span> <span class="badge badge-success">強</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="monitor-right">
+                <div class="map-container">
+                    <svg width="100%" height="100%" class="map-svg">
+                        <polyline points="150,150 250,250 450,220 600,280" fill="none" stroke="var(--primary-blue)" stroke-width="4"/>
+                        <polyline points="150,150 100,50" fill="none" stroke="var(--primary-red)" stroke-width="3" stroke-dasharray="8,8"/>
+                        <circle cx="150" cy="150" r="8" fill="var(--card-bg)" stroke="var(--primary-red)" stroke-width="4"/>
+                        <circle cx="600" cy="280" r="10" fill="var(--primary-blue)" />
+                        <circle cx="250" cy="250" r="12" fill="var(--primary-blue)" style="opacity: 0.3;"/>
+                    </svg>
+                    <div class="map-legend">
+                        <div><i class="fas fa-h-square" style="color: var(--primary-red);"></i> 起點<br><span>返航點</span></div>
+                        <div><i class="fas fa-location-arrow" style="color: var(--primary-blue);"></i> 目前位置<br><span>飛行中</span></div>
+                        <div><i class="fas fa-home" style="color: var(--primary-blue);"></i> 返航點<br><span>預設位置</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-records" class="view-container">
+        <div class="records-wrapper">
+            <div class="records-sidebar">
+                <div class="sidebar-title">
+                    <i class="fas fa-clipboard-list"></i>
+                    <div>
+                        <span>任務記錄</span>
+                        <p>歷史記錄與查詢</p>
+                    </div>
+                </div>
+                <div class="sidebar-nav">
+                    <div class="sidebar-item active" onclick="filterRecords('all', this)"><i class="far fa-file-alt"></i> 全部任務</div>
+                    <div class="sidebar-item" onclick="filterRecords('completed', this)"><i class="far fa-check-square"></i> 已完成</div>
+                    <div class="sidebar-item" onclick="filterRecords('active', this)"><i class="far fa-play-circle"></i> 執行中</div>
+                    <div class="sidebar-item" onclick="filterRecords('cancelled', this)"><i class="far fa-times-circle"></i> 已取消</div>
+                </div>
+                <div style="position: absolute; bottom: 20px; width: calc(100% - 40px);">
+                    <div class="sidebar-item" onclick="openAppModal('sys_settings')"><i class="fas fa-cog"></i> 系統設定</div>
+                </div>
+            </div>
+            <div class="records-content">
+                <div class="records-header">
+                    <h2 id="record-title">全部任務</h2>
+                    <div class="controls">
+                        <button class="control-btn" onclick="openAppModal('filter_date')"><i class="far fa-calendar-alt"></i> 日期區間 <i class="fas fa-chevron-down" style="font-size:0.7rem;margin-left:5px"></i></button>
+                        <button class="control-btn" onclick="openAppModal('filter_adv')"><i class="fas fa-filter"></i> 篩選</button>
+                        <button class="control-btn" onclick="triggerRefresh(this)"><i class="fas fa-redo-alt"></i></button>
+                    </div>
+                </div>
+                <table class="record-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 35%">任務資訊</th>
+                            <th style="width: 20%">任務時間</th>
+                            <th style="width: 15%">任務類型</th>
+                            <th style="width: 15%">狀態</th>
+                            <th style="width: 15%; text-align: right;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-tbody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-control" class="view-container" style="padding: 0;">
+        <iframe src="https://4b21c064-cmyk.github.io/fly---/" class="iframe-container" title="遠端操控面板"></iframe>
+    </div>
+
+    <nav class="demo-nav">
+        <button class="demo-nav-btn active" onclick="switchView('home')" id="btn-home"><i class="fas fa-home"></i> 首頁介面</button>
+        <button class="demo-nav-btn" onclick="switchView('monitor')" id="btn-monitor"><i class="fas fa-satellite-dish"></i> 即時監控</button>
+        <button class="demo-nav-btn" onclick="switchView('records')" id="btn-records"><i class="fas fa-clipboard-list"></i> 任務紀錄</button>
+        <div class="nav-divider"></div>
+        <button class="demo-nav-btn btn-control-highlight" onclick="switchView('control')" id="btn-control"><i class="fas fa-gamepad"></i> 實際操控介面</button>
+    </nav>
+
+    <div id="app-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">標題</h3>
+                <i class="fas fa-times modal-close" onclick="closeModal()"></i>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="app-toast" class="toast-message"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
