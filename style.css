@@ -134,3 +134,66 @@ body { background-color: var(--bg-color); color: var(--text-main); height: 100vh
 
 @keyframes fadeIn { to { opacity: 1; } }
 @keyframes slideUp { to { transform: translateY(0); } }
+
+/* =========================================
+   手機版 / 小螢幕響應式適配 (RWD)
+   ========================================= */
+
+/* 當螢幕高度較小 (例如手機橫拿) 或寬度較窄時，自動縮小所有元件以完美塞入螢幕 */
+@media (max-width: 900px), (max-height: 650px) {
+    /* 全域縮小間距 */
+    .view-container { padding: 10px; height: calc(100vh - 55px); }
+    .card { padding: 12px; }
+    
+    /* 標題列縮小 */
+    .top-header { margin-bottom: 10px; padding: 8px 15px; }
+    .header-left h2 { font-size: 1rem; }
+    .header-left p { font-size: 0.75rem; }
+    .header-right { font-size: 0.8rem; }
+    
+    /* 首頁縮小 */
+    .home-layout { gap: 10px; flex-wrap: nowrap; }
+    .drone-showcase { padding: 5px 0; }
+    .drone-showcase img { height: 110px; } /* 大幅縮小無人機圖片高度 */
+    .status-blocks { margin-bottom: 10px; gap: 10px; }
+    .status-block { padding: 10px; }
+    .block-label { font-size: 0.7rem; }
+    .block-value { font-size: 0.95rem; }
+    .info-grid { gap: 10px; margin-top: 10px; }
+    .info-item { padding: 8px 0; }
+    .btn-start { padding: 10px; font-size: 1rem; }
+
+    /* 監控頁面縮小 */
+    .monitor-layout { gap: 10px; }
+    .monitor-left { width: 220px; gap: 10px; }
+    .data-row { font-size: 0.85rem; }
+    .map-legend { padding: 8px 15px; gap: 15px; font-size: 0.75rem; bottom: 10px; width: 95%; justify-content: center; }
+
+    /* 紀錄頁面縮小 */
+    .records-wrapper { gap: 10px; }
+    .records-sidebar { width: 160px; padding: 15px; }
+    .sidebar-title { font-size: 1rem; margin-bottom: 20px; }
+    .sidebar-item { padding: 10px; font-size: 0.85rem; }
+    .records-content { padding: 15px; }
+    .record-table th, .record-table td { padding: 10px; font-size: 0.85rem; }
+
+    /* 底部導覽列縮小 */
+    .demo-nav { height: 55px; padding: 5px; gap: 15px; }
+    .demo-nav-btn { font-size: 0.85rem; }
+}
+
+/* 當手機「直直拿著 (Portrait)」時，改為垂直排列並允許捲動 */
+@media (orientation: portrait) {
+    .home-layout, .monitor-layout, .records-wrapper { flex-direction: column; }
+    .home-left, .home-right, .monitor-left { width: 100%; min-width: 100%; }
+    .monitor-right { min-height: 300px; } /* 給地圖一個固定高度 */
+    
+    /* 任務紀錄選單在直立時改為橫向排列 */
+    .records-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border-color); padding: 10px; }
+    .sidebar-title { margin-bottom: 10px; }
+    .sidebar-nav { flex-direction: row; flex-wrap: wrap; gap: 5px; }
+    .sidebar-item { padding: 6px 12px; }
+    .sidebar-item[style*="bottom"] { position: relative !important; bottom: auto; width: 100%; margin-top: 10px; }
+    
+    .map-legend { flex-wrap: wrap; }
+}
